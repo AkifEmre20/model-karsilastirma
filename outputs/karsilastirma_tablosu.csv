@@ -1,0 +1,6 @@
+﻿model,accuracy_ort,accuracy_std,precision_macro_ort,precision_macro_std,recall_macro_ort,recall_macro_std,f1_macro_ort,f1_macro_std,roc_auc_ort,roc_auc_std
+SVM (RBF),0.7461,0.0375,0.7465,0.0373,0.7463,0.037,0.7455,0.0373,0.8252,0.0388
+Lojistik Regresyon,0.7452,0.0392,0.7448,0.0392,0.7453,0.0392,0.7447,0.0392,0.8161,0.0281
+Random Forest,0.7424,0.0462,0.7421,0.0464,0.7418,0.0459,0.7416,0.0462,0.8251,0.0374
+KNN,0.7111,0.0517,0.7107,0.0525,0.7084,0.0518,0.7088,0.052,0.7717,0.0507
+Taban (en sık sınıf),0.529,0.0012,0.2645,0.0006,0.5,0.0,0.346,0.0005,0.5,0.0

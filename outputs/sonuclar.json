@@ -1,0 +1,23 @@
+{
+  "veri": {
+    "ham_satir": 1599,
+    "kullanilan_satir": 1359,
+    "silinen_tekrar": 240,
+    "ozellik_sayisi": 11,
+    "iyi_orani": 0.529
+  },
+  "en_iyi_model": "SVM (RBF)",
+  "ayar_oncesi_cv_f1_macro": 0.7455,
+  "ayar_sonrasi_cv_f1_macro": 0.7464,
+  "en_iyi_parametreler": {
+    "model__C": 1,
+    "model__gamma": 0.1
+  },
+  "test_metrikleri": {
+    "accuracy": 0.757,
+    "precision_macro": 0.757,
+    "recall_macro": 0.758,
+    "f1_macro": 0.757,
+    "roc_auc": 0.823
+  }
+}

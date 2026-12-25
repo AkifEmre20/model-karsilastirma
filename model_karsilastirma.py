@@ -8,6 +8,7 @@ GridSearchCV ile ayarlar, test eder, kaydeder ve model kartını yazar.
 """
 
 import json
+import warnings
 from pathlib import Path
 
 import joblib
@@ -18,6 +19,7 @@ import matplotlib.pyplot as plt
 import pandas as pd
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.exceptions import UndefinedMetricWarning
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     ConfusionMatrixDisplay,
@@ -37,6 +39,9 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC
+
+# Taban model hiç "düşük" tahmini yapmadığı için precision 0 sayılır; bu beklenen bir uyarıdır
+warnings.filterwarnings("ignore", category=UndefinedMetricWarning)
 
 # ---------------------------------------------------------------- AYARLAR
 KLASOR = Path(__file__).resolve().parent
@@ -89,7 +94,7 @@ def modelleri_olustur():
         "Lojistik Regresyon": LogisticRegression(max_iter=1000),
         "KNN": KNeighborsClassifier(n_neighbors=5),
         "SVM (RBF)": SVC(kernel="rbf"),
-        "Random Forest": RandomForestClassifier(n_estimators=200, random_state=TOHUM),
+        "Random Forest": RandomForestClassifier(n_estimators=100, random_state=TOHUM),
     }
     # Ölçekleyici Pipeline içinde olduğu için her katta yalnızca eğitim
     # parçasından öğrenir; doğrulama parçasının bilgisi eğitime sızmaz.
@@ -205,7 +210,8 @@ recall {test['recall_macro']}, makro F1 {test['f1_macro']}, ROC-AUC {test['roc_a
 - Veri yalnızca Portekiz "Vinho Verde" kırmızı şaraplarını içerir; başka şaraplara genellenemeyebilir.
 - Kalite puanı insan tadımına dayanır, yani etiketin kendisi özneldir.
 - Kalite 5 ile 6 arasındaki sınır keskin değildir; hataların bir kısmı buradan beklenir.
-- Veri küçüktür; modeller arası küçük farklar kesin üstünlük anlamına gelmez.
+- Veri küçüktür; modeller arası küçük farklar kesin üstünlük anlamına gelmez. Rastgelelik
+  tohumu veya bir ayar değişince birinci sıradaki model de değişebilir.
 
 ## Hangi durumda KULLANILMAMALI
 - Gıda güvenliği, sağlık veya içilebilirlik kararı vermek için.
