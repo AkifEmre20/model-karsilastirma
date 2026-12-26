@@ -69,11 +69,11 @@ IZGARALAR = {
 }
 
 
-def veriyi_yukle():
+def veriyi_yukle(tekrarlari_sil=TEKRARLARI_SIL):
     """CSV'yi okur, tekrarları siler; X (özellikler), y (etiket) ve özet döndürür."""
     veri = pd.read_csv(VERI_YOLU, sep=";")
     ham_satir = len(veri)
-    if TEKRARLARI_SIL:
+    if tekrarlari_sil:
         veri = veri.drop_duplicates()
     X = veri.drop(columns="quality")
     y = (veri["quality"] >= KALITE_ESIGI).astype(int)
@@ -87,14 +87,14 @@ def veriyi_yukle():
     return X, y, ozet
 
 
-def modelleri_olustur():
+def modelleri_olustur(tohum=TOHUM):
     """Karşılaştırılacak modelleri, ölçekleme adımıyla birlikte hazırlar."""
     modeller = {
         TABAN: DummyClassifier(strategy="most_frequent"),
         "Lojistik Regresyon": LogisticRegression(max_iter=1000),
         "KNN": KNeighborsClassifier(n_neighbors=5),
         "SVM (RBF)": SVC(kernel="rbf"),
-        "Random Forest": RandomForestClassifier(n_estimators=100, random_state=TOHUM),
+        "Random Forest": RandomForestClassifier(n_estimators=100, random_state=tohum),
     }
     # Ölçekleyici Pipeline içinde olduğu için her katta yalnızca eğitim
     # parçasından öğrenir; doğrulama parçasının bilgisi eğitime sızmaz.
@@ -211,7 +211,7 @@ recall {test['recall_macro']}, makro F1 {test['f1_macro']}, ROC-AUC {test['roc_a
 - Kalite puanı insan tadımına dayanır, yani etiketin kendisi özneldir.
 - Kalite 5 ile 6 arasındaki sınır keskin değildir; hataların bir kısmı buradan beklenir.
 - Veri küçüktür; modeller arası küçük farklar kesin üstünlük anlamına gelmez. Rastgelelik
-  tohumu veya bir ayar değişince birinci sıradaki model de değişebilir.
+  tohumu değişince birinci sıradaki model de değişebilir (bkz. `deney_sonuclari.csv`).
 
 ## Hangi durumda KULLANILMAMALI
 - Gıda güvenliği, sağlık veya içilebilirlik kararı vermek için.

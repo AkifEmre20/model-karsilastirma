@@ -1,0 +1,8 @@
+﻿deney,Lojistik Regresyon,KNN,SVM (RBF),Random Forest,birinci
+Projedeki hâl (tohum 42),0.744726,0.70884,0.745525,0.741594,SVM (RBF)
+Ölçekleme yok,0.740215,0.640533,0.593606,0.736064,Lojistik Regresyon
+Tekrarlar silinmedi,0.744844,0.72626,0.76321,0.792072,Random Forest
+Tohum 0,0.731684,0.68893,0.735354,0.738183,Random Forest
+Tohum 1,0.737382,0.710266,0.741072,0.741648,Random Forest
+Tohum 7,0.733093,0.694534,0.741313,0.760035,Random Forest
+Tohum 123,0.73175,0.701669,0.727882,0.744149,Random Forest

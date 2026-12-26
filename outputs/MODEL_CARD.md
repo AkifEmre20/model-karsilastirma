@@ -31,7 +31,7 @@ recall 0.758, makro F1 0.757, ROC-AUC 0.823.
 - Kalite puanı insan tadımına dayanır, yani etiketin kendisi özneldir.
 - Kalite 5 ile 6 arasındaki sınır keskin değildir; hataların bir kısmı buradan beklenir.
 - Veri küçüktür; modeller arası küçük farklar kesin üstünlük anlamına gelmez. Rastgelelik
-  tohumu veya bir ayar değişince birinci sıradaki model de değişebilir.
+  tohumu değişince birinci sıradaki model de değişebilir (bkz. `deney_sonuclari.csv`).
 
 ## Hangi durumda KULLANILMAMALI
 - Gıda güvenliği, sağlık veya içilebilirlik kararı vermek için.

@@ -19,7 +19,8 @@ Python 3.14 ile denendi. İnternet, API anahtarı veya ücretli hizmet gerekmez;
 
 ```
 pip install -r requirements.txt
-python model_karsilastirma.py
+python model_karsilastirma.py   # ana proje
+python deneyler.py              # isteğe bağlı yan deneyler, yaklaşık 20 saniye
 ```
 
 Kaydedilen modeli kullanmak için:
@@ -49,13 +50,33 @@ print(model.predict(veri.head()))   # 1 = iyi, 0 = düşük
 
 En yüksek ortalamayı **SVM (RBF)** aldı. GridSearchCV sonrası (`C=1, gamma=0.1`) daha önce
 görülmemiş test verisinde makro F1 **0.757**, ROC-AUC **0.823** oldu. İlk üç modelin farkı
-(en fazla 0.004) standart sapmadan (yaklaşık 0.04) çok küçük olduğu için pratikte berabere sayılırlar.
+(en fazla 0.004) standart sapmadan (yaklaşık 0.04) çok küçük olduğu için bu tablo tek başına kesin bir
+kazanan göstermez.
+
+### Yan deneyler
+Her satırda ana koddaki tek bir ayar değiştirildi (5-katlı çapraz doğrulama, makro F1):
+
+| Deney | Lojistik Regresyon | KNN | SVM (RBF) | Random Forest | Birinci |
+|---|---|---|---|---|---|
+| Projedeki hâl (tohum 42) | 0.745 | 0.709 | 0.746 | 0.742 | SVM (RBF) |
+| Ölçekleme yok | 0.740 | 0.641 | 0.594 | 0.736 | Lojistik Regresyon |
+| Tekrarlar silinmedi | 0.745 | 0.726 | 0.763 | 0.792 | Random Forest |
+| Tohum 0 | 0.732 | 0.689 | 0.735 | 0.738 | Random Forest |
+| Tohum 1 | 0.737 | 0.710 | 0.741 | 0.742 | Random Forest |
+| Tohum 7 | 0.733 | 0.695 | 0.741 | 0.760 | Random Forest |
+| Tohum 123 | 0.732 | 0.702 | 0.728 | 0.744 | Random Forest |
+
+- **Ölçekleme** olmadan SVM ve KNN belirgin biçimde kötüleşiyor.
+- **Tekrarlar silinmezse** Random Forest'ın skoru veri sızıntısı yüzünden yükseliyor.
+- **Tohum:** Beş tohumun dördünde Random Forest birinci. Beş tohumun ortalaması Random Forest için 0.745,
+  SVM için 0.738. Fark küçük, ama SVM'in birinciliği kullanılan tohuma (42) bağlı.
 
 | Çıktı | İçerik |
 |---|---|
 | [MODEL_CARD.md](outputs/MODEL_CARD.md) | Model kartı |
 | [karsilastirma_tablosu.csv](outputs/karsilastirma_tablosu.csv) | Tüm modellerin tüm metrikleri |
 | [sonuclar.json](outputs/sonuclar.json) | En iyi ayar ve test sonuçları |
+| [deney_sonuclari.csv](outputs/deney_sonuclari.csv) | Yan deneylerin sonuçları |
 | `en_iyi_model.joblib` | Eğitilmiş model |
 | `model_karsilastirma.png`, `karmasiklik_matrisi.png` | Grafikler |
 
@@ -63,8 +84,8 @@ görülmemiş test verisinde makro F1 **0.757**, ROC-AUC **0.823** oldu. İlk ü
 1. Veri yalnızca Portekiz "Vinho Verde" kırmızı şaraplarını kapsar; başka şaraplara genellenemeyebilir.
 2. Kalite puanı insan tadımına dayanır, yani etiket özneldir. Şarapların çoğu 5 veya 6 puanda,
    tam sınırın iki yanında toplanır.
-3. Tekrarlar silinince 1359 satır kalır. Veri küçük olduğu için birinci model, rastgelelik tohumuna
-   göre değişebilir (`TOHUM = 0` ile Random Forest birinci oluyor).
+3. Tekrarlar silinince 1359 satır kalır. Veri küçük olduğu için birinci model rastgelelik tohumuna
+   göre değişiyor: denenen beş tohumun dördünde SVM değil Random Forest birinci oldu.
 4. Yalnızca seçilen model ayarlandı; diğerleri de ayarlansaydı sıralama değişebilirdi.
 
 ## Diğer dosyalar
