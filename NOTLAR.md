@@ -18,3 +18,7 @@ Geliştirmede yapay zekâ aracı (Claude Code) kullandım; aşağıdaki sayılar
    uyarısı veriyordu. Beklenen bir durum olduğu için yalnızca bu uyarıyı gizledim.
 6. **GridSearchCV.** Ayarlama SVM'i neredeyse hiç iyileştirmedi, çünkü varsayılan ayar zaten iyiydi.
    Bunu gizlemedim, sonuçlarda olduğu gibi bıraktım.
+7. **Yan deneyler.** Rapordaki sayıların kanıtı dosyada dursun diye `deneyler.py` dosyasını ekledim. Beş farklı
+   tohum deneyince beklemediğim bir şey çıktı: dördünde SVM değil Random Forest birinci oldu. Kazananı
+   değiştirmek için tohumu sonradan seçmek doğru olmazdı; tohumu 42'de bıraktım ve bu durumu sınırlılık
+   olarak yazdım. Daha sağlam bir seçim için çapraz doğrulama birkaç tohumla tekrarlanabilir.
